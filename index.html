@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Universe | Fan Experience</title>
+    <!-- Iconos y Fuentes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --marvel-red: #ed1d24;
+            --marvel-yellow: #fbc02d;
+            --dark-bg: #0a0a0a;
+            --light-text: #ffffff;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: var(--marvel-red);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 1px;
+            border: 2px solid white;
+            padding: 0 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--marvel-yellow);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 5px solid var(--marvel-yellow);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: var(--marvel-yellow);
+            text-shadow: 3px 3px var(--marvel-red);
+        }
+
+        /* --- Secciones --- */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 4rem 20px;
+        }
+
+        h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+            border-left: 10px solid var(--marvel-red);
+            padding-left: 15px;
+        }
+
+        /* --- Personajes (Grid) --- */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #333;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--marvel-yellow);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 1.5rem;
+        }
+
+        .card-info h3 {
+            color: var(--marvel-yellow);
+            margin-bottom: 10px;
+        }
+
+        /* --- Opiniones --- */
+        .opinion-section {
+            background-color: #111;
+            padding: 3rem 0;
+        }
+
+        .testimonial-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .testimonial {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            position: relative;
+        }
+
+        .testimonial i {
+            color: var(--marvel-red);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- Contacto --- */
+        .contact-form {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+            border-top: 4px solid var(--marvel-red);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label { display: block; margin-bottom: 5px; }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            background: #333;
+            border: none;
+            color: white;
+            border-radius: 5px;
+        }
+
+        button {
+            background: var(--marvel-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: var(--marvel-yellow);
+            color: black;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: black;
+            border-top: 1px solid #333;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover { color: var(--marvel-red); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">MARVEL</a>
+        <nav>
+            <a href="#personajes">Héroes</a>
+            <a href="#opiniones">Opiniones</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>BEYOND EARTH'S MIGHTIEST</h1>
+        <p>Explora el multiverso, las historias y los iconos.</p>
+    </section>
+
+    <div class="container" id="personajes">
+        <h2>Personajes Destacados</h2>
+        <div class="characters-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=500&q=80" alt="Spider-Man">
+                <div class="card-info">
+                    <h3>Spider-Man</h3>
+                    <p>Tu amigable vecino Peter Parker enfrentando amenazas multiversales.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?auto=format&fit=crop&w=500&q=80" alt="Iron Man">
+                <div class="card-info">
+                    <h3>Iron Man</h3>
+                    <p>Genio, millonario, playboy y filántropo. El corazón del MCU.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1620336655055-088d06e36bf0?auto=format&fit=crop&w=500&q=80" alt="Scarlet Witch">
+                <div class="card-info">
+                    <h3>Scarlet Witch</h3>
+                    <p>El poder de la Magia del Caos capaz de reescribir la realidad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="opinion-section" id="opiniones">
+        <h2>Fan Reviews</h2>
+        <div class="testimonial-container">
+            <div class="testimonial">
+                <i class="fas fa-quote-left"></i>
+                <p>"La mejor web para estar al día con los cómics y las películas. ¡Excelsior!"</p>
+                <br>
+                <strong>- Stan F.</strong>
+            </div>
+            <div class="testimonial">
+                <i class="fas fa-quote-left"></i>
+                <p>"El diseño oscuro con amarillo es increíble. Me recuerda a Wolverine."</p>
+                <br>
+                <strong>- Logan W.</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" id="contacto">
+        <h2>Únete a la Iniciativa</h2>
+        <div class="contact-form">
+            <form>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nombre de Héroe</label>
+                    <input type="text" placeholder="Ej. Tony Stark">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Correo de S.H.I.E.L.D.</label>
+                    <input type="email" placeholder="agente@shield.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-comment"></i> Mensaje</label>
+                    <textarea rows="4" placeholder="¿Qué quieres decirnos?"></textarea>
+                </div>
+                <button type="button">Enviar Reporte</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p style="margin-top: 1rem;">© 2024 Marvel Fan Project - Hecho con <i class="fas fa-heart" style="color:red;"></i> para fans.</p>
+    </footer>
+
+</body>
+</html>
